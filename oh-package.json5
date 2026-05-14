@@ -1,0 +1,13 @@
+{
+  "name": "travelPlanner",
+  "version": "1.0.0",
+  "description": "Travel Planner Application",
+  "main": "",
+  "author": "",
+  "license": "",
+  "dependencies": {},
+  "devDependencies": {
+    "@ohos/hvigor": "5.2.0",
+    "@ohos/hvigor-ohos-plugin": "5.2.0"
+  }
+}
