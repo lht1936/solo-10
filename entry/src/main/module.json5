@@ -10,7 +10,7 @@
     ],
     "deliveryWithInstall": true,
     "moduleName": "entry",
-    "modulePackageType": "HAR",
+    "modulePackageType": "HAP",
     "pages": "$profile:main_pages",
     "abilities": [
       {

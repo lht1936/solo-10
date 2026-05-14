@@ -1,0 +1,14 @@
+*.lock
+build
+**/build
+**.hvigor
+**/.hvigor
+.git
+.idea
+.vscode
+*.log
+.harmonyOS
+node_modules
+oh_modules
+*/oh_modules
+local.properties

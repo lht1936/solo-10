@@ -5,9 +5,7 @@
   "main": "",
   "author": "",
   "license": "",
+  "modelVersion": "5.0.0",
   "dependencies": {},
-  "devDependencies": {
-    "@ohos/hvigor": "5.2.0",
-    "@ohos/hvigor-ohos-plugin": "5.2.0"
-  }
+  "devDependencies": {}
 }
