@@ -1,5 +1,6 @@
 import router from '@ohos.router';
 import { Trip } from '../model/Trip';
+import { Destination } from '../model/Destination';
 import { tripService } from '../service/TripService';
 
 @Entry
@@ -141,7 +142,7 @@ struct Index {
 
       if (trip.destinations.length > 0) {
         Row() {
-          ForEach(trip.destinations.slice(0, 3), (dest): void => {
+          ForEach(trip.destinations.slice(0, 3), (dest: Destination): void => {
             Text(dest.name)
               .fontSize(12)
               .fontColor('#6B7280')

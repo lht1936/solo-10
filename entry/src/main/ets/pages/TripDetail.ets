@@ -1,6 +1,7 @@
 import router from '@ohos.router';
 import { Trip } from '../model/Trip';
 import { DayPlan } from '../model/DayPlan';
+import { Destination } from '../model/Destination';
 import { tripService } from '../service/TripService';
 
 @Entry
@@ -297,7 +298,7 @@ struct TripDetail {
         .justifyContent(FlexAlign.Center);
       } else {
         List({ space: 12 }) {
-          ForEach(this.trip!.destinations, (dest): void => {
+          ForEach(this.trip!.destinations, (dest: Destination): void => {
             ListItem() {
               Column() {
                 Row() {
