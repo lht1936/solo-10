@@ -69,7 +69,7 @@ class DayPlanDetail extends ViewPU {
     set dayPlanId(newValue: string) {
         this.__dayPlanId.set(newValue);
     }
-    aboutToAppear() {
+    aboutToAppear(): void {
         const params = router.getParams() as Record<string, Object>;
         if (params && params['tripId'] && params['dayPlanId']) {
             this.tripId = params['tripId'] as string;
@@ -77,10 +77,10 @@ class DayPlanDetail extends ViewPU {
             this.loadDayPlan();
         }
     }
-    loadDayPlan() {
+    loadDayPlan(): void {
         const trip = tripService.getTripById(this.tripId);
         if (trip) {
-            this.dayPlan = trip.dayPlans.find(dp => dp.id === this.dayPlanId) || null;
+            this.dayPlan = trip.dayPlans.find((dp: DayPlan) => dp.id === this.dayPlanId) || null;
         }
     }
     getTodoTypeColor(type: TodoType): string {
@@ -125,7 +125,7 @@ class DayPlanDetail extends ViewPU {
                 return '其他';
         }
     }
-    initialRender() {
+    initialRender(): void {
         this.observeComponentCreation2((elmtId, isInitialRender) => {
             Column.create();
             Column.debugLine("entry/src/main/ets/pages/DayPlanDetail.ets(75:5)", "entry");
@@ -150,7 +150,7 @@ class DayPlanDetail extends ViewPU {
         If.pop();
         Column.pop();
     }
-    Header(parent = null) {
+    Header(parent = null): void {
         this.observeComponentCreation2((elmtId, isInitialRender) => {
             Row.create();
             Row.debugLine("entry/src/main/ets/pages/DayPlanDetail.ets(89:5)", "entry");
@@ -162,21 +162,21 @@ class DayPlanDetail extends ViewPU {
             Button.createWithChild();
             Button.debugLine("entry/src/main/ets/pages/DayPlanDetail.ets(90:7)", "entry");
             Button.backgroundColor(Color.Transparent);
-            Button.onClick(() => {
+            Button.onClick((): void => {
                 router.back();
             });
         }, Button);
         this.observeComponentCreation2((elmtId, isInitialRender) => {
-            Image.create($r('sys.media.ohos_ic_public_back'));
-            Image.debugLine("entry/src/main/ets/pages/DayPlanDetail.ets(91:9)", "entry");
-            Image.width(24);
-            Image.height(24);
-            Image.fillColor('#1A1A2E');
-        }, Image);
+            Text.create('←');
+            Text.debugLine("entry/src/main/ets/pages/DayPlanDetail.ets(91:9)", "entry");
+            Text.fontSize(24);
+            Text.fontColor('#1A1A2E');
+        }, Text);
+        Text.pop();
         Button.pop();
         this.observeComponentCreation2((elmtId, isInitialRender) => {
             Text.create(this.dayPlan!.title);
-            Text.debugLine("entry/src/main/ets/pages/DayPlanDetail.ets(101:7)", "entry");
+            Text.debugLine("entry/src/main/ets/pages/DayPlanDetail.ets(100:7)", "entry");
             Text.fontSize(20);
             Text.fontWeight(FontWeight.Bold);
             Text.fontColor('#1A1A2E');
@@ -186,23 +186,22 @@ class DayPlanDetail extends ViewPU {
         Text.pop();
         this.observeComponentCreation2((elmtId, isInitialRender) => {
             Button.createWithChild();
-            Button.debugLine("entry/src/main/ets/pages/DayPlanDetail.ets(108:7)", "entry");
+            Button.debugLine("entry/src/main/ets/pages/DayPlanDetail.ets(107:7)", "entry");
             Button.backgroundColor(Color.Transparent);
         }, Button);
         this.observeComponentCreation2((elmtId, isInitialRender) => {
-            Image.create({ "id": 125830841, "type": 20000, params: [], "bundleName": "com.travel.planner", "moduleName": "entry" });
-            Image.debugLine("entry/src/main/ets/pages/DayPlanDetail.ets(109:9)", "entry");
-            Image.width(24);
-            Image.height(24);
-            Image.fillColor('#1A1A2E');
-        }, Image);
+            Text.create('✏️');
+            Text.debugLine("entry/src/main/ets/pages/DayPlanDetail.ets(108:9)", "entry");
+            Text.fontSize(24);
+        }, Text);
+        Text.pop();
         Button.pop();
         Row.pop();
     }
-    DayInfo(parent = null) {
+    DayInfo(parent = null): void {
         this.observeComponentCreation2((elmtId, isInitialRender) => {
             Column.create();
-            Column.debugLine("entry/src/main/ets/pages/DayPlanDetail.ets(123:5)", "entry");
+            Column.debugLine("entry/src/main/ets/pages/DayPlanDetail.ets(120:5)", "entry");
             Column.width('90%');
             Column.padding(20);
             Column.backgroundColor('#FFFFFF');
@@ -217,25 +216,25 @@ class DayPlanDetail extends ViewPU {
         }, Column);
         this.observeComponentCreation2((elmtId, isInitialRender) => {
             Row.create();
-            Row.debugLine("entry/src/main/ets/pages/DayPlanDetail.ets(124:7)", "entry");
+            Row.debugLine("entry/src/main/ets/pages/DayPlanDetail.ets(121:7)", "entry");
             Row.width('100%');
         }, Row);
         this.observeComponentCreation2((elmtId, isInitialRender) => {
             Column.create();
-            Column.debugLine("entry/src/main/ets/pages/DayPlanDetail.ets(125:9)", "entry");
+            Column.debugLine("entry/src/main/ets/pages/DayPlanDetail.ets(122:9)", "entry");
             Column.alignItems(HorizontalAlign.Start);
             Column.layoutWeight(1);
         }, Column);
         this.observeComponentCreation2((elmtId, isInitialRender) => {
             Text.create('日期');
-            Text.debugLine("entry/src/main/ets/pages/DayPlanDetail.ets(126:11)", "entry");
+            Text.debugLine("entry/src/main/ets/pages/DayPlanDetail.ets(123:11)", "entry");
             Text.fontSize(12);
             Text.fontColor('#9CA3AF');
         }, Text);
         Text.pop();
         this.observeComponentCreation2((elmtId, isInitialRender) => {
             Text.create(this.dayPlan!.date);
-            Text.debugLine("entry/src/main/ets/pages/DayPlanDetail.ets(129:11)", "entry");
+            Text.debugLine("entry/src/main/ets/pages/DayPlanDetail.ets(126:11)", "entry");
             Text.fontSize(16);
             Text.fontWeight(FontWeight.Medium);
             Text.fontColor('#1A1A2E');
@@ -248,20 +247,20 @@ class DayPlanDetail extends ViewPU {
                 this.ifElseBranchUpdateFunction(0, () => {
                     this.observeComponentCreation2((elmtId, isInitialRender) => {
                         Column.create();
-                        Column.debugLine("entry/src/main/ets/pages/DayPlanDetail.ets(138:11)", "entry");
+                        Column.debugLine("entry/src/main/ets/pages/DayPlanDetail.ets(135:11)", "entry");
                         Column.alignItems(HorizontalAlign.Start);
                         Column.layoutWeight(1);
                     }, Column);
                     this.observeComponentCreation2((elmtId, isInitialRender) => {
                         Text.create('时间');
-                        Text.debugLine("entry/src/main/ets/pages/DayPlanDetail.ets(139:13)", "entry");
+                        Text.debugLine("entry/src/main/ets/pages/DayPlanDetail.ets(136:13)", "entry");
                         Text.fontSize(12);
                         Text.fontColor('#9CA3AF');
                     }, Text);
                     Text.pop();
                     this.observeComponentCreation2((elmtId, isInitialRender) => {
                         Text.create(`${this.dayPlan!.startTime} - ${this.dayPlan!.endTime}`);
-                        Text.debugLine("entry/src/main/ets/pages/DayPlanDetail.ets(142:13)", "entry");
+                        Text.debugLine("entry/src/main/ets/pages/DayPlanDetail.ets(139:13)", "entry");
                         Text.fontSize(16);
                         Text.fontWeight(FontWeight.Medium);
                         Text.fontColor('#1A1A2E');
@@ -283,25 +282,24 @@ class DayPlanDetail extends ViewPU {
                 this.ifElseBranchUpdateFunction(0, () => {
                     this.observeComponentCreation2((elmtId, isInitialRender) => {
                         Divider.create();
-                        Divider.debugLine("entry/src/main/ets/pages/DayPlanDetail.ets(154:9)", "entry");
+                        Divider.debugLine("entry/src/main/ets/pages/DayPlanDetail.ets(151:9)", "entry");
                         Divider.color('#E5E7EB');
                         Divider.margin({ top: 12, bottom: 12 });
                     }, Divider);
                     this.observeComponentCreation2((elmtId, isInitialRender) => {
                         Row.create();
-                        Row.debugLine("entry/src/main/ets/pages/DayPlanDetail.ets(158:9)", "entry");
+                        Row.debugLine("entry/src/main/ets/pages/DayPlanDetail.ets(155:9)", "entry");
                         Row.width('100%');
                     }, Row);
                     this.observeComponentCreation2((elmtId, isInitialRender) => {
-                        Image.create({ "id": 125830173, "type": 20000, params: [], "bundleName": "com.travel.planner", "moduleName": "entry" });
-                        Image.debugLine("entry/src/main/ets/pages/DayPlanDetail.ets(159:11)", "entry");
-                        Image.width(18);
-                        Image.height(18);
-                        Image.fillColor('#6366F1');
-                    }, Image);
+                        Text.create('📍');
+                        Text.debugLine("entry/src/main/ets/pages/DayPlanDetail.ets(156:11)", "entry");
+                        Text.fontSize(18);
+                    }, Text);
+                    Text.pop();
                     this.observeComponentCreation2((elmtId, isInitialRender) => {
                         Text.create(this.dayPlan!.location);
-                        Text.debugLine("entry/src/main/ets/pages/DayPlanDetail.ets(163:11)", "entry");
+                        Text.debugLine("entry/src/main/ets/pages/DayPlanDetail.ets(158:11)", "entry");
                         Text.fontSize(14);
                         Text.fontColor('#6B7280');
                         Text.margin({ left: 8 });
@@ -323,20 +321,19 @@ class DayPlanDetail extends ViewPU {
                 this.ifElseBranchUpdateFunction(0, () => {
                     this.observeComponentCreation2((elmtId, isInitialRender) => {
                         Row.create();
-                        Row.debugLine("entry/src/main/ets/pages/DayPlanDetail.ets(173:9)", "entry");
+                        Row.debugLine("entry/src/main/ets/pages/DayPlanDetail.ets(168:9)", "entry");
                         Row.width('100%');
                         Row.margin({ top: 8 });
                     }, Row);
                     this.observeComponentCreation2((elmtId, isInitialRender) => {
-                        Image.create($r('sys.media.ohos_ic_public_heart'));
-                        Image.debugLine("entry/src/main/ets/pages/DayPlanDetail.ets(174:11)", "entry");
-                        Image.width(18);
-                        Image.height(18);
-                        Image.fillColor('#F59E0B');
-                    }, Image);
+                        Text.create('🚗');
+                        Text.debugLine("entry/src/main/ets/pages/DayPlanDetail.ets(169:11)", "entry");
+                        Text.fontSize(18);
+                    }, Text);
+                    Text.pop();
                     this.observeComponentCreation2((elmtId, isInitialRender) => {
                         Text.create(this.dayPlan!.transportMode);
-                        Text.debugLine("entry/src/main/ets/pages/DayPlanDetail.ets(178:11)", "entry");
+                        Text.debugLine("entry/src/main/ets/pages/DayPlanDetail.ets(171:11)", "entry");
                         Text.fontSize(14);
                         Text.fontColor('#6B7280');
                         Text.margin({ left: 8 });
@@ -358,13 +355,13 @@ class DayPlanDetail extends ViewPU {
                 this.ifElseBranchUpdateFunction(0, () => {
                     this.observeComponentCreation2((elmtId, isInitialRender) => {
                         Divider.create();
-                        Divider.debugLine("entry/src/main/ets/pages/DayPlanDetail.ets(189:9)", "entry");
+                        Divider.debugLine("entry/src/main/ets/pages/DayPlanDetail.ets(182:9)", "entry");
                         Divider.color('#E5E7EB');
                         Divider.margin({ top: 12, bottom: 12 });
                     }, Divider);
                     this.observeComponentCreation2((elmtId, isInitialRender) => {
                         Text.create('行程描述');
-                        Text.debugLine("entry/src/main/ets/pages/DayPlanDetail.ets(193:9)", "entry");
+                        Text.debugLine("entry/src/main/ets/pages/DayPlanDetail.ets(186:9)", "entry");
                         Text.fontSize(12);
                         Text.fontColor('#9CA3AF');
                         Text.width('100%');
@@ -373,7 +370,7 @@ class DayPlanDetail extends ViewPU {
                     Text.pop();
                     this.observeComponentCreation2((elmtId, isInitialRender) => {
                         Text.create(this.dayPlan!.description);
-                        Text.debugLine("entry/src/main/ets/pages/DayPlanDetail.ets(199:9)", "entry");
+                        Text.debugLine("entry/src/main/ets/pages/DayPlanDetail.ets(192:9)", "entry");
                         Text.fontSize(14);
                         Text.fontColor('#1A1A2E');
                         Text.width('100%');
@@ -394,13 +391,13 @@ class DayPlanDetail extends ViewPU {
                 this.ifElseBranchUpdateFunction(0, () => {
                     this.observeComponentCreation2((elmtId, isInitialRender) => {
                         Divider.create();
-                        Divider.debugLine("entry/src/main/ets/pages/DayPlanDetail.ets(207:9)", "entry");
+                        Divider.debugLine("entry/src/main/ets/pages/DayPlanDetail.ets(200:9)", "entry");
                         Divider.color('#E5E7EB');
                         Divider.margin({ top: 12, bottom: 12 });
                     }, Divider);
                     this.observeComponentCreation2((elmtId, isInitialRender) => {
                         Text.create('备注');
-                        Text.debugLine("entry/src/main/ets/pages/DayPlanDetail.ets(211:9)", "entry");
+                        Text.debugLine("entry/src/main/ets/pages/DayPlanDetail.ets(204:9)", "entry");
                         Text.fontSize(12);
                         Text.fontColor('#9CA3AF');
                         Text.width('100%');
@@ -409,7 +406,7 @@ class DayPlanDetail extends ViewPU {
                     Text.pop();
                     this.observeComponentCreation2((elmtId, isInitialRender) => {
                         Text.create(this.dayPlan!.notes);
-                        Text.debugLine("entry/src/main/ets/pages/DayPlanDetail.ets(217:9)", "entry");
+                        Text.debugLine("entry/src/main/ets/pages/DayPlanDetail.ets(210:9)", "entry");
                         Text.fontSize(14);
                         Text.fontColor('#6B7280');
                         Text.width('100%');
@@ -426,23 +423,23 @@ class DayPlanDetail extends ViewPU {
         If.pop();
         Column.pop();
     }
-    TodoList(parent = null) {
+    TodoList(parent = null): void {
         this.observeComponentCreation2((elmtId, isInitialRender) => {
             Column.create();
-            Column.debugLine("entry/src/main/ets/pages/DayPlanDetail.ets(239:5)", "entry");
+            Column.debugLine("entry/src/main/ets/pages/DayPlanDetail.ets(232:5)", "entry");
             Column.width('100%');
             Column.margin({ top: 16 });
             Column.layoutWeight(1);
         }, Column);
         this.observeComponentCreation2((elmtId, isInitialRender) => {
             Row.create();
-            Row.debugLine("entry/src/main/ets/pages/DayPlanDetail.ets(240:7)", "entry");
+            Row.debugLine("entry/src/main/ets/pages/DayPlanDetail.ets(233:7)", "entry");
             Row.width('100%');
             Row.padding({ left: 16, right: 16 });
         }, Row);
         this.observeComponentCreation2((elmtId, isInitialRender) => {
             Text.create('待办事项');
-            Text.debugLine("entry/src/main/ets/pages/DayPlanDetail.ets(241:9)", "entry");
+            Text.debugLine("entry/src/main/ets/pages/DayPlanDetail.ets(234:9)", "entry");
             Text.fontSize(18);
             Text.fontWeight(FontWeight.Medium);
             Text.fontColor('#1A1A2E');
@@ -450,8 +447,8 @@ class DayPlanDetail extends ViewPU {
         }, Text);
         Text.pop();
         this.observeComponentCreation2((elmtId, isInitialRender) => {
-            Text.create(`${this.dayPlan!.todos.filter(t => t.isCompleted).length}/${this.dayPlan!.todos.length}`);
-            Text.debugLine("entry/src/main/ets/pages/DayPlanDetail.ets(247:9)", "entry");
+            Text.create(`${this.dayPlan!.todos.filter((t: TodoItem) => t.isCompleted).length}/${this.dayPlan!.todos.length}`);
+            Text.debugLine("entry/src/main/ets/pages/DayPlanDetail.ets(240:9)", "entry");
             Text.fontSize(14);
             Text.fontColor('#6B7280');
         }, Text);
@@ -463,21 +460,20 @@ class DayPlanDetail extends ViewPU {
                 this.ifElseBranchUpdateFunction(0, () => {
                     this.observeComponentCreation2((elmtId, isInitialRender) => {
                         Column.create();
-                        Column.debugLine("entry/src/main/ets/pages/DayPlanDetail.ets(255:9)", "entry");
+                        Column.debugLine("entry/src/main/ets/pages/DayPlanDetail.ets(248:9)", "entry");
                         Column.width('100%');
                         Column.layoutWeight(1);
                         Column.justifyContent(FlexAlign.Center);
                     }, Column);
                     this.observeComponentCreation2((elmtId, isInitialRender) => {
-                        Image.create($r('sys.media.ohos_ic_public_empty'));
-                        Image.debugLine("entry/src/main/ets/pages/DayPlanDetail.ets(256:11)", "entry");
-                        Image.width(60);
-                        Image.height(60);
-                        Image.fillColor('#D1D5DB');
-                    }, Image);
+                        Text.create('✅');
+                        Text.debugLine("entry/src/main/ets/pages/DayPlanDetail.ets(249:11)", "entry");
+                        Text.fontSize(60);
+                    }, Text);
+                    Text.pop();
                     this.observeComponentCreation2((elmtId, isInitialRender) => {
                         Text.create('暂无待办事项');
-                        Text.debugLine("entry/src/main/ets/pages/DayPlanDetail.ets(260:11)", "entry");
+                        Text.debugLine("entry/src/main/ets/pages/DayPlanDetail.ets(251:11)", "entry");
                         Text.fontSize(14);
                         Text.fontColor('#9CA3AF');
                         Text.margin({ top: 12 });
@@ -490,7 +486,7 @@ class DayPlanDetail extends ViewPU {
                 this.ifElseBranchUpdateFunction(1, () => {
                     this.observeComponentCreation2((elmtId, isInitialRender) => {
                         List.create({ space: 12 });
-                        List.debugLine("entry/src/main/ets/pages/DayPlanDetail.ets(269:9)", "entry");
+                        List.debugLine("entry/src/main/ets/pages/DayPlanDetail.ets(260:9)", "entry");
                         List.width('100%');
                         List.padding({ left: 16, right: 16, top: 12, bottom: 12 });
                         List.layoutWeight(1);
@@ -510,7 +506,7 @@ class DayPlanDetail extends ViewPU {
                                 };
                                 const itemCreation2 = (elmtId, isInitialRender) => {
                                     ListItem.create(deepRenderFunction, true);
-                                    ListItem.debugLine("entry/src/main/ets/pages/DayPlanDetail.ets(271:13)", "entry");
+                                    ListItem.debugLine("entry/src/main/ets/pages/DayPlanDetail.ets(262:13)", "entry");
                                 };
                                 const deepRenderFunction = (elmtId, isInitialRender) => {
                                     itemCreation(elmtId, isInitialRender);
@@ -531,10 +527,10 @@ class DayPlanDetail extends ViewPU {
         If.pop();
         Column.pop();
     }
-    TodoCard(todo: TodoItem, parent = null) {
+    TodoCard(todo: TodoItem, parent = null): void {
         this.observeComponentCreation2((elmtId, isInitialRender) => {
             Row.create();
-            Row.debugLine("entry/src/main/ets/pages/DayPlanDetail.ets(288:5)", "entry");
+            Row.debugLine("entry/src/main/ets/pages/DayPlanDetail.ets(279:5)", "entry");
             Row.width('100%');
             Row.padding(16);
             Row.backgroundColor('#FFFFFF');
@@ -542,13 +538,13 @@ class DayPlanDetail extends ViewPU {
         }, Row);
         this.observeComponentCreation2((elmtId, isInitialRender) => {
             Button.createWithChild();
-            Button.debugLine("entry/src/main/ets/pages/DayPlanDetail.ets(289:7)", "entry");
+            Button.debugLine("entry/src/main/ets/pages/DayPlanDetail.ets(280:7)", "entry");
             Button.width(24);
             Button.height(24);
             Button.backgroundColor(todo.isCompleted ? '#10B981' : '#FFFFFF');
             Button.border({ width: 2, color: todo.isCompleted ? '#10B981' : '#D1D5DB' });
             Button.borderRadius(12);
-            Button.onClick(() => {
+            Button.onClick((): void => {
                 tripService.toggleTodoCompletion(this.tripId, this.dayPlanId, todo.id);
                 this.loadDayPlan();
             });
@@ -558,12 +554,12 @@ class DayPlanDetail extends ViewPU {
             if (todo.isCompleted) {
                 this.ifElseBranchUpdateFunction(0, () => {
                     this.observeComponentCreation2((elmtId, isInitialRender) => {
-                        Image.create($r('sys.media.ohos_ic_public_select'));
-                        Image.debugLine("entry/src/main/ets/pages/DayPlanDetail.ets(291:11)", "entry");
-                        Image.width(20);
-                        Image.height(20);
-                        Image.fillColor('#FFFFFF');
-                    }, Image);
+                        Text.create('✓');
+                        Text.debugLine("entry/src/main/ets/pages/DayPlanDetail.ets(282:11)", "entry");
+                        Text.fontSize(20);
+                        Text.fontColor('#FFFFFF');
+                    }, Text);
+                    Text.pop();
                 });
             }
             else {
@@ -575,14 +571,14 @@ class DayPlanDetail extends ViewPU {
         Button.pop();
         this.observeComponentCreation2((elmtId, isInitialRender) => {
             Column.create();
-            Column.debugLine("entry/src/main/ets/pages/DayPlanDetail.ets(307:7)", "entry");
+            Column.debugLine("entry/src/main/ets/pages/DayPlanDetail.ets(297:7)", "entry");
             Column.alignItems(HorizontalAlign.Start);
             Column.layoutWeight(1);
             Column.margin({ left: 12 });
         }, Column);
         this.observeComponentCreation2((elmtId, isInitialRender) => {
             Text.create(todo.title);
-            Text.debugLine("entry/src/main/ets/pages/DayPlanDetail.ets(308:9)", "entry");
+            Text.debugLine("entry/src/main/ets/pages/DayPlanDetail.ets(298:9)", "entry");
             Text.fontSize(15);
             Text.fontWeight(FontWeight.Medium);
             Text.fontColor(todo.isCompleted ? '#9CA3AF' : '#1A1A2E');
@@ -591,12 +587,12 @@ class DayPlanDetail extends ViewPU {
         Text.pop();
         this.observeComponentCreation2((elmtId, isInitialRender) => {
             Row.create();
-            Row.debugLine("entry/src/main/ets/pages/DayPlanDetail.ets(314:9)", "entry");
+            Row.debugLine("entry/src/main/ets/pages/DayPlanDetail.ets(304:9)", "entry");
             Row.margin({ top: 6 });
         }, Row);
         this.observeComponentCreation2((elmtId, isInitialRender) => {
             Text.create(this.getTodoTypeName(todo.type));
-            Text.debugLine("entry/src/main/ets/pages/DayPlanDetail.ets(315:11)", "entry");
+            Text.debugLine("entry/src/main/ets/pages/DayPlanDetail.ets(305:11)", "entry");
             Text.fontSize(11);
             Text.fontColor(this.getTodoTypeColor(todo.type));
             Text.padding({ left: 8, right: 8, top: 2, bottom: 2 });
@@ -610,7 +606,7 @@ class DayPlanDetail extends ViewPU {
                 this.ifElseBranchUpdateFunction(0, () => {
                     this.observeComponentCreation2((elmtId, isInitialRender) => {
                         Text.create(`¥${todo.price}`);
-                        Text.debugLine("entry/src/main/ets/pages/DayPlanDetail.ets(323:13)", "entry");
+                        Text.debugLine("entry/src/main/ets/pages/DayPlanDetail.ets(313:13)", "entry");
                         Text.fontSize(12);
                         Text.fontColor('#10B981');
                         Text.margin({ left: 8 });
@@ -630,7 +626,7 @@ class DayPlanDetail extends ViewPU {
                 this.ifElseBranchUpdateFunction(0, () => {
                     this.observeComponentCreation2((elmtId, isInitialRender) => {
                         Text.create(todo.dueDate);
-                        Text.debugLine("entry/src/main/ets/pages/DayPlanDetail.ets(330:13)", "entry");
+                        Text.debugLine("entry/src/main/ets/pages/DayPlanDetail.ets(320:13)", "entry");
                         Text.fontSize(11);
                         Text.fontColor('#9CA3AF');
                         Text.margin({ left: 8 });

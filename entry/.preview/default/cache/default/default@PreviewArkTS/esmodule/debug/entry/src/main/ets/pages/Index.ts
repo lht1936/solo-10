@@ -53,13 +53,13 @@ class Index extends ViewPU {
     set searchQuery(newValue: string) {
         this.__searchQuery.set(newValue);
     }
-    aboutToAppear() {
+    aboutToAppear(): void {
         this.loadTrips();
     }
-    loadTrips() {
+    loadTrips(): void {
         this.trips = tripService.getAllTrips();
     }
-    initialRender() {
+    initialRender(): void {
         this.observeComponentCreation2((elmtId, isInitialRender) => {
             Column.create();
             Column.debugLine("entry/src/main/ets/pages/Index.ets(29:5)", "entry");
@@ -73,7 +73,7 @@ class Index extends ViewPU {
         this.AddButton.bind(this)();
         Column.pop();
     }
-    Header(parent = null) {
+    Header(parent = null): void {
         this.observeComponentCreation2((elmtId, isInitialRender) => {
             Column.create();
             Column.debugLine("entry/src/main/ets/pages/Index.ets(42:5)", "entry");
@@ -99,7 +99,7 @@ class Index extends ViewPU {
         Text.pop();
         Column.pop();
     }
-    SearchBar(parent = null) {
+    SearchBar(parent = null): void {
         this.observeComponentCreation2((elmtId, isInitialRender) => {
             Row.create();
             Row.debugLine("entry/src/main/ets/pages/Index.ets(59:5)", "entry");
@@ -117,47 +117,45 @@ class Index extends ViewPU {
             Row.margin({ top: 16, bottom: 16 });
         }, Row);
         this.observeComponentCreation2((elmtId, isInitialRender) => {
-            Image.create($r('sys.media.ohos_ic_public_search'));
-            Image.debugLine("entry/src/main/ets/pages/Index.ets(60:7)", "entry");
-            Image.width(20);
-            Image.height(20);
-            Image.fillColor('#9CA3AF');
-            Image.margin({ right: 10 });
-        }, Image);
+            Text.create('🔍');
+            Text.debugLine("entry/src/main/ets/pages/Index.ets(60:7)", "entry");
+            Text.fontSize(20);
+            Text.margin({ right: 10 });
+        }, Text);
+        Text.pop();
         this.observeComponentCreation2((elmtId, isInitialRender) => {
             TextInput.create({ placeholder: '搜索旅行计划...' });
-            TextInput.debugLine("entry/src/main/ets/pages/Index.ets(66:7)", "entry");
+            TextInput.debugLine("entry/src/main/ets/pages/Index.ets(64:7)", "entry");
             TextInput.layoutWeight(1);
             TextInput.backgroundColor(Color.Transparent);
             TextInput.fontSize(16);
-            TextInput.onChange((value: string) => {
+            TextInput.onChange((value: string): void => {
                 this.searchQuery = value;
             });
         }, TextInput);
         Row.pop();
     }
-    TripList(parent = null) {
+    TripList(parent = null): void {
         this.observeComponentCreation2((elmtId, isInitialRender) => {
             If.create();
             if (this.filteredTrips.length === 0) {
                 this.ifElseBranchUpdateFunction(0, () => {
                     this.observeComponentCreation2((elmtId, isInitialRender) => {
                         Column.create();
-                        Column.debugLine("entry/src/main/ets/pages/Index.ets(91:7)", "entry");
+                        Column.debugLine("entry/src/main/ets/pages/Index.ets(89:7)", "entry");
                         Column.width('100%');
                         Column.layoutWeight(1);
                         Column.justifyContent(FlexAlign.Center);
                     }, Column);
                     this.observeComponentCreation2((elmtId, isInitialRender) => {
-                        Image.create($r('sys.media.ohos_ic_public_empty'));
-                        Image.debugLine("entry/src/main/ets/pages/Index.ets(92:9)", "entry");
-                        Image.width(80);
-                        Image.height(80);
-                        Image.fillColor('#D1D5DB');
-                    }, Image);
+                        Text.create('📭');
+                        Text.debugLine("entry/src/main/ets/pages/Index.ets(90:9)", "entry");
+                        Text.fontSize(60);
+                    }, Text);
+                    Text.pop();
                     this.observeComponentCreation2((elmtId, isInitialRender) => {
                         Text.create('暂无旅行计划');
-                        Text.debugLine("entry/src/main/ets/pages/Index.ets(96:9)", "entry");
+                        Text.debugLine("entry/src/main/ets/pages/Index.ets(92:9)", "entry");
                         Text.fontSize(16);
                         Text.fontColor('#9CA3AF');
                         Text.margin({ top: 16 });
@@ -170,7 +168,7 @@ class Index extends ViewPU {
                 this.ifElseBranchUpdateFunction(1, () => {
                     this.observeComponentCreation2((elmtId, isInitialRender) => {
                         List.create({ space: 16 });
-                        List.debugLine("entry/src/main/ets/pages/Index.ets(105:7)", "entry");
+                        List.debugLine("entry/src/main/ets/pages/Index.ets(101:7)", "entry");
                         List.width('90%');
                         List.layoutWeight(1);
                         List.padding({ top: 8, bottom: 8 });
@@ -190,7 +188,7 @@ class Index extends ViewPU {
                                 };
                                 const itemCreation2 = (elmtId, isInitialRender) => {
                                     ListItem.create(deepRenderFunction, true);
-                                    ListItem.debugLine("entry/src/main/ets/pages/Index.ets(107:11)", "entry");
+                                    ListItem.debugLine("entry/src/main/ets/pages/Index.ets(103:11)", "entry");
                                 };
                                 const deepRenderFunction = (elmtId, isInitialRender) => {
                                     itemCreation(elmtId, isInitialRender);
@@ -210,10 +208,10 @@ class Index extends ViewPU {
         }, If);
         If.pop();
     }
-    TripCard(trip: Trip, parent = null) {
+    TripCard(trip: Trip, parent = null): void {
         this.observeComponentCreation2((elmtId, isInitialRender) => {
             Column.create();
-            Column.debugLine("entry/src/main/ets/pages/Index.ets(120:5)", "entry");
+            Column.debugLine("entry/src/main/ets/pages/Index.ets(116:5)", "entry");
             Column.width('100%');
             Column.padding(16);
             Column.backgroundColor('#FFFFFF');
@@ -224,7 +222,7 @@ class Index extends ViewPU {
                 offsetX: 0,
                 offsetY: 2
             });
-            Column.onClick(() => {
+            Column.onClick((): void => {
                 router.pushUrl({
                     url: 'pages/TripDetail',
                     params: { tripId: trip.id }
@@ -233,18 +231,18 @@ class Index extends ViewPU {
         }, Column);
         this.observeComponentCreation2((elmtId, isInitialRender) => {
             Row.create();
-            Row.debugLine("entry/src/main/ets/pages/Index.ets(121:7)", "entry");
+            Row.debugLine("entry/src/main/ets/pages/Index.ets(117:7)", "entry");
             Row.width('100%');
         }, Row);
         this.observeComponentCreation2((elmtId, isInitialRender) => {
             Column.create();
-            Column.debugLine("entry/src/main/ets/pages/Index.ets(122:9)", "entry");
+            Column.debugLine("entry/src/main/ets/pages/Index.ets(118:9)", "entry");
             Column.alignItems(HorizontalAlign.Start);
             Column.layoutWeight(1);
         }, Column);
         this.observeComponentCreation2((elmtId, isInitialRender) => {
             Text.create(trip.name);
-            Text.debugLine("entry/src/main/ets/pages/Index.ets(123:11)", "entry");
+            Text.debugLine("entry/src/main/ets/pages/Index.ets(119:11)", "entry");
             Text.fontSize(18);
             Text.fontWeight(FontWeight.Medium);
             Text.fontColor('#1A1A2E');
@@ -252,7 +250,7 @@ class Index extends ViewPU {
         Text.pop();
         this.observeComponentCreation2((elmtId, isInitialRender) => {
             Text.create(`${trip.startDate} - ${trip.endDate}`);
-            Text.debugLine("entry/src/main/ets/pages/Index.ets(127:11)", "entry");
+            Text.debugLine("entry/src/main/ets/pages/Index.ets(123:11)", "entry");
             Text.fontSize(13);
             Text.fontColor('#6B7280');
             Text.margin({ top: 4 });
@@ -261,11 +259,11 @@ class Index extends ViewPU {
         Column.pop();
         this.observeComponentCreation2((elmtId, isInitialRender) => {
             Column.create();
-            Column.debugLine("entry/src/main/ets/pages/Index.ets(135:9)", "entry");
+            Column.debugLine("entry/src/main/ets/pages/Index.ets(131:9)", "entry");
         }, Column);
         this.observeComponentCreation2((elmtId, isInitialRender) => {
             Text.create(`${trip.destinations.length} 个目的地`);
-            Text.debugLine("entry/src/main/ets/pages/Index.ets(136:11)", "entry");
+            Text.debugLine("entry/src/main/ets/pages/Index.ets(132:11)", "entry");
             Text.fontSize(12);
             Text.fontColor('#FFFFFF');
             Text.padding({ left: 10, right: 10, top: 4, bottom: 4 });
@@ -281,7 +279,7 @@ class Index extends ViewPU {
                 this.ifElseBranchUpdateFunction(0, () => {
                     this.observeComponentCreation2((elmtId, isInitialRender) => {
                         Row.create();
-                        Row.debugLine("entry/src/main/ets/pages/Index.ets(147:9)", "entry");
+                        Row.debugLine("entry/src/main/ets/pages/Index.ets(143:9)", "entry");
                         Row.width('100%');
                         Row.margin({ top: 12 });
                     }, Row);
@@ -291,7 +289,7 @@ class Index extends ViewPU {
                             const dest = _item;
                             this.observeComponentCreation2((elmtId, isInitialRender) => {
                                 Text.create(dest.name);
-                                Text.debugLine("entry/src/main/ets/pages/Index.ets(149:13)", "entry");
+                                Text.debugLine("entry/src/main/ets/pages/Index.ets(145:13)", "entry");
                                 Text.fontSize(12);
                                 Text.fontColor('#6B7280');
                                 Text.padding({ left: 8, right: 8, top: 4, bottom: 4 });
@@ -310,7 +308,7 @@ class Index extends ViewPU {
                             this.ifElseBranchUpdateFunction(0, () => {
                                 this.observeComponentCreation2((elmtId, isInitialRender) => {
                                     Text.create(`+${trip.destinations.length - 3}`);
-                                    Text.debugLine("entry/src/main/ets/pages/Index.ets(158:13)", "entry");
+                                    Text.debugLine("entry/src/main/ets/pages/Index.ets(154:13)", "entry");
                                     Text.fontSize(12);
                                     Text.fontColor('#6B7280');
                                     Text.padding({ left: 8, right: 8, top: 4, bottom: 4 });
@@ -337,26 +335,26 @@ class Index extends ViewPU {
         If.pop();
         this.observeComponentCreation2((elmtId, isInitialRender) => {
             Row.create();
-            Row.debugLine("entry/src/main/ets/pages/Index.ets(170:7)", "entry");
+            Row.debugLine("entry/src/main/ets/pages/Index.ets(166:7)", "entry");
             Row.width('100%');
             Row.margin({ top: 16 });
             Row.justifyContent(FlexAlign.Start);
         }, Row);
         this.observeComponentCreation2((elmtId, isInitialRender) => {
             Column.create();
-            Column.debugLine("entry/src/main/ets/pages/Index.ets(171:9)", "entry");
+            Column.debugLine("entry/src/main/ets/pages/Index.ets(167:9)", "entry");
             Column.alignItems(HorizontalAlign.Start);
         }, Column);
         this.observeComponentCreation2((elmtId, isInitialRender) => {
             Text.create('预算');
-            Text.debugLine("entry/src/main/ets/pages/Index.ets(172:11)", "entry");
+            Text.debugLine("entry/src/main/ets/pages/Index.ets(168:11)", "entry");
             Text.fontSize(12);
             Text.fontColor('#9CA3AF');
         }, Text);
         Text.pop();
         this.observeComponentCreation2((elmtId, isInitialRender) => {
             Text.create(`¥${trip.totalBudget}`);
-            Text.debugLine("entry/src/main/ets/pages/Index.ets(175:11)", "entry");
+            Text.debugLine("entry/src/main/ets/pages/Index.ets(171:11)", "entry");
             Text.fontSize(16);
             Text.fontWeight(FontWeight.Medium);
             Text.fontColor('#10B981');
@@ -365,20 +363,20 @@ class Index extends ViewPU {
         Column.pop();
         this.observeComponentCreation2((elmtId, isInitialRender) => {
             Column.create();
-            Column.debugLine("entry/src/main/ets/pages/Index.ets(182:9)", "entry");
+            Column.debugLine("entry/src/main/ets/pages/Index.ets(178:9)", "entry");
             Column.alignItems(HorizontalAlign.Start);
             Column.margin({ left: 32 });
         }, Column);
         this.observeComponentCreation2((elmtId, isInitialRender) => {
             Text.create('行程天数');
-            Text.debugLine("entry/src/main/ets/pages/Index.ets(183:11)", "entry");
+            Text.debugLine("entry/src/main/ets/pages/Index.ets(179:11)", "entry");
             Text.fontSize(12);
             Text.fontColor('#9CA3AF');
         }, Text);
         Text.pop();
         this.observeComponentCreation2((elmtId, isInitialRender) => {
             Text.create(`${trip.dayPlans.length} 天`);
-            Text.debugLine("entry/src/main/ets/pages/Index.ets(186:11)", "entry");
+            Text.debugLine("entry/src/main/ets/pages/Index.ets(182:11)", "entry");
             Text.fontSize(16);
             Text.fontWeight(FontWeight.Medium);
             Text.fontColor('#6366F1');
@@ -388,10 +386,10 @@ class Index extends ViewPU {
         Row.pop();
         Column.pop();
     }
-    AddButton(parent = null) {
+    AddButton(parent = null): void {
         this.observeComponentCreation2((elmtId, isInitialRender) => {
             Button.createWithChild();
-            Button.debugLine("entry/src/main/ets/pages/Index.ets(218:5)", "entry");
+            Button.debugLine("entry/src/main/ets/pages/Index.ets(214:5)", "entry");
             Button.width(56);
             Button.height(56);
             Button.backgroundColor('#6366F1');
@@ -403,26 +401,26 @@ class Index extends ViewPU {
                 offsetY: 4
             });
             Button.position({ x: '80%', y: '85%' });
-            Button.onClick(() => {
+            Button.onClick((): void => {
                 this.showCreateTripDialog();
             });
         }, Button);
         this.observeComponentCreation2((elmtId, isInitialRender) => {
-            Image.create({ "id": 125830229, "type": 20000, params: [], "bundleName": "com.travel.planner", "moduleName": "entry" });
-            Image.debugLine("entry/src/main/ets/pages/Index.ets(219:7)", "entry");
-            Image.width(24);
-            Image.height(24);
-            Image.fillColor('#FFFFFF');
-        }, Image);
+            Text.create('+');
+            Text.debugLine("entry/src/main/ets/pages/Index.ets(215:7)", "entry");
+            Text.fontSize(24);
+            Text.fontColor('#FFFFFF');
+        }, Text);
+        Text.pop();
         Button.pop();
     }
-    showCreateTripDialog() {
+    showCreateTripDialog(): void {
         AlertDialog.show({
             title: '创建新旅行',
             message: '功能开发中，敬请期待！',
             confirm: {
                 value: '确定',
-                action: () => {
+                action: (): void => {
                 }
             }
         });
