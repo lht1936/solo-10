@@ -1,7 +1,6 @@
 {
   "src": [
     "pages/Index",
-    "pages/DestinationList",
     "pages/TripDetail",
     "pages/DayPlanDetail"
   ]

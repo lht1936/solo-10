@@ -9,8 +9,6 @@
       "tablet"
     ],
     "deliveryWithInstall": true,
-    "moduleName": "entry",
-    "modulePackageType": "HAP",
     "pages": "$profile:main_pages",
     "abilities": [
       {
